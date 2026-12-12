@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarSaathi AI</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5ff;
+      margin: 0;
+      padding: 20px;
+      color: #252b45;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #4338ca;
+      color: white;
+      border-radius: 15px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #0001;
+    }
+
+    h2 {
+      color: #4338ca;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #4338ca;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #result {
+      background: #f3f5ff;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>ScholarSaathi AI 🎓</h1>
+    <p>Your Scholarship Guide</p>
+  </header>
+
+  <div class="container">
+    <h2>Understand Scholarships Easily</h2>
+
+    <p>Upload your scholarship document:</p>
+
+    <input type="file" id="document"
+    accept=".pdf,.jpg,.jpeg,.png">
+
+    <p>Choose your language:</p>
+
+    <select id="language">
+      <option value="English">English</option>
+      <option value="Marathi">मराठी</option>
+    </select>
+
+    <button onclick="explainDocument()">
+      Explain My Document
+    </button>
+
+    <div id="result">
+      Your explanation will appear here.
+    </div>
+  </div>
+
+  <script>
+    function explainDocument() {
+      const file = document.getElementById("document").files[0];
+      const language = document.getElementById("language").value;
+      const result = document.getElementById("result");
+
+      if (!file) {
+        result.innerText = "Please upload a document first.";
+        return;
+      }
+
+      result.innerText =
+        "Document selected: " + file.name +
+        "\nLanguage: " + language +
+        "\nAI document analysis will be connected in the next stage.";
+    }
+  </script>
+
+</body>
+</html>
