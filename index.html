@@ -95,7 +95,57 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
-    function explainDocument() {
+    
+async function explainDocument() {
+    const file = document.getElementById("document").files[0];
+    const language = document.getElementById("language").value;
+    const result = document.getElementById("result");
+
+    if (!file) {
+        result.innerText = "Please upload a PDF first.";
+        return;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+        result.innerText = "Please upload a PDF document.";
+        return;
+    }
+
+    result.innerText = "Reading your scholarship document...";
+
+    try {
+        const data = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({data}).promise;
+
+        let fullText = "";
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+
+            fullText += content.items
+                .map(item => item.str)
+                .join(" ") + "\n";
+        }
+
+        if (!fullText.trim()) {
+            result.innerText =
+                "No selectable text found. This PDF may be scanned.";
+            return;
+        }
+
+        result.innerText =
+            (language === "Marathi"
+                ? "तुमच्या शिष्यवृत्तीच्या कागदपत्रातील मजकूर:\n\n"
+                : "Text extracted from your scholarship document:\n\n")
+            + fullText.slice(0, 5000);
+
+    } catch (error) {
+        result.innerText =
+            "Unable to read this PDF. Please try another file.";
+    }
+}
+
       const file = document.getElementById("document").files[0];
       const language = document.getElementById("language").value;
       const result = document.getElementById("result");
